@@ -13,7 +13,6 @@
 import * as THREE from 'three';
 const $=id=>document.getElementById(id);let scene,camera,renderer,player,started=false,paused=false,yaw=0,pitch=0,elapsed=0,task=0,joy={x:0,y:0},keys={},touch=null,cam=0,toast=0,run=false,ring=false;
 const interactables=[];let startupStage='waiting';const mat=(c,r=.8)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
-function surfaceTexture(base,kind='wall'){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle=base;x.fillRect(0,0,256,256);if(kind==='wood'){for(let i=0;i<90;i++){x.strokeStyle=i%3?'rgba(20,12,7,.12)':'rgba(235,190,125,.12)';x.lineWidth=1+Math.random()*3;x.beginPath();let y=Math.random()*256;x.moveTo(0,y);x.bezierCurveTo(80,y-8,170,y+8,256,y-4);x.stroke()}}else if(kind==='tile'){x.strokeStyle='rgba(210,220,215,.18)';x.lineWidth=2;for(let i=0;i<=256;i+=64){x.beginPath();x.moveTo(i,0);x.lineTo(i,256);x.stroke();x.beginPath();x.moveTo(0,i);x.lineTo(256,i);x.stroke()}}for(let i=0;i<1800;i++){x.fillStyle=Math.random()>.5?'rgba(255,255,255,.045)':'rgba(0,0,0,.045)';x.fillRect(Math.random()*256,Math.random()*256,1+Math.random()*3)}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t}
 function textured(base,kind='wall',repeat=1){return mat(base,.95)}
 function cube(w,h,d,m,x,y,z){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;scene.add(o);return o}
 function item(mesh,name,fn){interactables.push({mesh,name,fn})}
